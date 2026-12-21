@@ -1,4 +1,0 @@
-{
-    "name": "Lonerism CI",
-    "description": "Run the component's checks, tests and builds from its CI manifest."
-}

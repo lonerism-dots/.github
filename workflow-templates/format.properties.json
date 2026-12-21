@@ -1,0 +1,4 @@
+{
+    "name": "Lonerism formatting",
+    "description": "Run the formatting targets from the component's CI manifest."
+}

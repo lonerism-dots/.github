@@ -1,0 +1,4 @@
+{
+    "name": "Lonerism tests",
+    "description": "Run the test targets from the component's CI manifest."
+}

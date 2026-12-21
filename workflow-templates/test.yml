@@ -1,0 +1,16 @@
+name: Test
+
+on:
+  push:
+    branches: [$default-branch, "release/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    uses: lonerism-dots/ci/.github/workflows/ci.yml@master
+    with:
+      workflow: test
