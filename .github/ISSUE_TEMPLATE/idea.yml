@@ -1,0 +1,36 @@
+name: Idea
+description: An idea for Lonerism
+labels: ["idea"]
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!important]
+        > Write your request in English and in your own words. Follow the [AI policy](https://github.com/lonerism-dots/shell/blob/master/docs/contributing/ai-policy.md).
+  - type: checkboxes
+    attributes:
+      label: 1. Before you start
+      options:
+        - label: I've checked open and closed issues and pull requests, and found no existing request or implementation.
+          required: true
+  - type: textarea
+    attributes:
+      label: 2. What were you trying to do?
+      description: And what got in the way?
+      placeholder: I wanted to..., but...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 3. What's your idea?
+      description: How do you picture it working? Mention other ways you thought of, if any. You can drag in images or link to a project that already does this.
+      placeholder: Lonerism could...
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: 4. Authorship
+      options:
+        - label: I wrote this issue myself, in my own words.
+          required: true

@@ -1,0 +1,47 @@
+name: Issue
+description: Report a problem with this component
+labels: ["bug"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!IMPORTANT]
+        > Write your report in English and in your own words. Follow the [AI policy](https://github.com/lonerism-dots/shell/blob/master/docs/contributing/ai-policy.md).
+  - type: checkboxes
+    attributes:
+      label: 1. Before you start
+      options:
+        - label: I've checked open and closed issues and pull requests, and found no existing report or fix.
+          required: true
+  - type: textarea
+    attributes:
+      label: 2. What's going wrong?
+      description: What do you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 3. How do you make it happen?
+      description: List the steps that reproduce the problem.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 4. Version
+      description: Which version of this component are you using?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 5. Anything else?
+      description: Add relevant logs, screenshots or other details. Review them for private information before sharing.
+  - type: checkboxes
+    attributes:
+      label: 6. Authorship
+      options:
+        - label: I wrote this issue myself, in my own words.
+          required: true

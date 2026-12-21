@@ -1,0 +1,33 @@
+version = 1
+
+[checks.scripts]
+description = "Check shell scripts and Git hooks"
+command = '''
+for file in scripts/*.sh hooks/* tests/*.sh; do
+    bash -n "$file"
+done
+shellcheck scripts/*.sh hooks/* tests/*.sh
+'''
+paths = ["scripts/**", "hooks/**", "tests/**"]
+
+[checks.workflows]
+description = "Check GitHub workflows"
+# #Hack actionlint 1.7.12 lacks the reusable-workflow identity properties.
+command = '''
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+    lint=(go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12)
+else
+    lint=(actionlint)
+fi
+"${lint[@]}" -ignore 'property "workflow_(repository|sha)" is not defined in object type'
+"${lint[@]}" workflow-templates/*.yml
+for file in workflow-templates/*.properties.json; do
+    python3 -m json.tool "$file" >/dev/null
+done
+'''
+paths = [".github/workflows/**", "workflow-templates/**"]
+
+[tests.subjects]
+description = "Test the commit subject validator and hooks"
+command = "bash tests/check-subject.sh"
+paths = ["types.txt", "scripts/**", "hooks/**", "tests/**", ".github/scopes.txt"]
