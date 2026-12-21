@@ -31,8 +31,8 @@ body:
       required: true
   - type: textarea
     attributes:
-      label: 4. Version
-      description: Which version of this component are you using?
+      label: 4. Version or commit
+      description: Which release version or commit of this component are you using?
     validations:
       required: true
   - type: textarea

@@ -31,6 +31,10 @@ expect 1 "$validator" "$scopes" 'fix(,bar): fix a problem'
 expect 1 "$validator" "$scopes" 'fix(bar,): fix a problem'
 expect 1 "$validator" "$scopes" 'fix(bar): исправить'
 expect 1 "$validator" "$scopes" 'fix(bar):'
+expect 1 "$validator" "$scopes" $'fix: \t'
+expect 1 "$validator" "$scopes" $'fix: \r'
+expect 1 "$validator" "$scopes" $'fix: \n'
+expect 1 "$validator" "$scopes" $'fix: fix a problem\nanother line'
 expect 2 "$validator" "$work/missing"
 printf '%s\n' 'feat: add a feature' 'style(surface): format code' | expect 0 "$validator" "$scopes"
 printf '%s\n' 'feat: add a feature' 'fix(unknown): fix a problem' | expect 1 "$validator" "$scopes"

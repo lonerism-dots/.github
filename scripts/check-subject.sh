@@ -32,8 +32,8 @@ if ((${#types[@]} == 0)); then
 fi
 
 check() {
-    local subject="$1" pattern='^([a-z]+)(\(([^)]*)\))?!?: [^ ]' type scoped names list=() scope
-    if [[ ! "$subject" =~ $pattern ]]; then
+    local subject="$1" pattern='^([a-z]+)(\(([^)]*)\))?!?: [^[:space:]]' type scoped names list=() scope
+    if [[ "$subject" == *$'\n'* || "$subject" == *$'\r'* || ! "$subject" =~ $pattern ]]; then
         fail "$subject: not <type>[(<scope>)][!]: <description>"
         return
     fi
