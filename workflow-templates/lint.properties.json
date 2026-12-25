@@ -1,4 +1,0 @@
-{
-    "name": "Lonerism lint",
-    "description": "Run the lint targets from the component's CI manifest."
-}

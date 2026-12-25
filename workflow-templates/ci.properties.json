@@ -1,0 +1,4 @@
+{
+    "name": "Lonerism CI",
+    "description": "Run the actions from the component's CI manifest."
+}

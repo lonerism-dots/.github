@@ -1,4 +1,4 @@
-name: Lint code
+name: CI
 
 on:
   push:
@@ -9,8 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    name: Lint
+  ci:
+    name: CI
     uses: lonerism-dots/ci/.github/workflows/ci.yml@master
-    with:
-      workflow: lint

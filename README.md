@@ -26,11 +26,10 @@ Check a subject or title locally from the component repository:
 
 ## Checks and tests
 
-Add the workflow templates for the groups used by the component's CI manifest. Add the Check PR workflow to validate pull request titles with the shared policy.
+Add the CI workflow template to run the actions of the component's CI manifest. Add the Check PR workflow to validate pull request titles with the shared policy.
 
 Run the shared checks and tests from the sibling `ci/` repository:
 
 ```sh
-cargo ci -C .github/
-cargo ci -T .github/
+cargo ci -R .github
 ```

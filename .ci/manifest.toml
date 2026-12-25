@@ -1,6 +1,6 @@
-version = 1
+version = 2
 
-[checks.scripts]
+[scripts-lint]
 description = "Check shell scripts and Git hooks"
 command = '''
 for file in scripts/*.sh hooks/* tests/*.sh; do
@@ -10,7 +10,7 @@ shellcheck scripts/*.sh hooks/* tests/*.sh
 '''
 paths = ["scripts/**", "hooks/**", "tests/**"]
 
-[checks.workflows]
+[workflows-lint]
 description = "Check GitHub workflows"
 # #Hack actionlint 1.7.12 lacks the reusable-workflow identity properties.
 command = '''
@@ -27,7 +27,7 @@ done
 '''
 paths = [".github/workflows/**", "workflow-templates/**"]
 
-[tests.subjects]
+[subjects-test]
 description = "Test the commit subject validator and hooks"
 command = "bash tests/check-subject.sh"
 paths = ["types.txt", "scripts/**", "hooks/**", "tests/**", ".github/scopes.txt"]
